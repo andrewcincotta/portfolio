@@ -1,0 +1,19 @@
+# docker compose up -d --build
+#
+# NPMplus runs with network_mode: host, so it reaches this container at 127.0.0.1:3000.
+# The port is bound to loopback only: visitors get in through NPMplus, never directly.
+# Optional overrides in a .env file next to this one:
+#   SITE_URL=https://andrews.software   canonical address, baked in at build time
+#   HOST_PORT=3000                      host port, if 3000 is taken
+#   BIND_ADDR=127.0.0.1                 set to the server's LAN IP if NPMplus runs on another machine
+services:
+  portfolio:
+    build:
+      context: .
+      args:
+        SITE_URL: ${SITE_URL:-https://andrews.software}
+    image: portfolio:latest
+    container_name: portfolio
+    ports:
+      - "${BIND_ADDR:-127.0.0.1}:${HOST_PORT:-3000}:3000"
+    restart: unless-stopped
