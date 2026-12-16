@@ -320,11 +320,11 @@ export function Credentials({ lens, index }: SectionProps) {
 
 export function Contact({ index }: SectionProps) {
   const cards = [
-    { label: "Email", value: contact.email, href: `mailto:${contact.email}`, icon: MailIcon, external: false },
-    { label: "LinkedIn", value: "in/andrewcincotta", href: contact.linkedin, icon: LinkedInIcon, external: true },
-    { label: "GitHub", value: "andrewcincotta", href: contact.github, icon: GitHubIcon, external: true },
+    { label: "Email", value: contact.email, href: `mailto:${contact.email}`, icon: MailIcon },
+    { label: "LinkedIn", value: "in/andrewcincotta", href: contact.linkedin, icon: LinkedInIcon, rel: "me noopener" },
+    { label: "GitHub", value: "andrewcincotta", href: contact.github, icon: GitHubIcon, rel: "me noopener" },
     ...(hasResume()
-      ? [{ label: "Resume", value: "Download PDF", href: RESUME_HREF, icon: DownloadIcon, external: false }]
+      ? [{ label: "Resume", value: "View PDF", href: RESUME_HREF, icon: DownloadIcon, rel: "noopener" }]
       : []),
   ];
   return (
@@ -334,11 +334,11 @@ export function Contact({ index }: SectionProps) {
         Email is the fastest way to reach me. I&rsquo;m recruiting for full-time roles starting summer 2027.
       </p>
       <ul className="mt-8 grid gap-3 sm:grid-cols-2">
-        {cards.map(({ label, value, href, icon: Icon, external }) => (
+        {cards.map(({ label, value, href, icon: Icon, rel }) => (
           <li key={label}>
             <a
               href={href}
-              {...(external ? { target: "_blank", rel: "me noopener" } : {})}
+              {...(rel ? { target: "_blank", rel } : {})}
               className="group flex items-center gap-4 rounded-2xl border border-rule bg-card p-5 transition-colors hover:border-rule-strong"
             >
               <span className="inline-flex size-10 items-center justify-center rounded-full bg-accent-soft text-accent">

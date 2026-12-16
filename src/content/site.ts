@@ -1,3 +1,4 @@
+import portraitImage from "@/assets/portrait.png";
 import type { Lens, Track } from "@/lib/lens";
 
 /**
@@ -16,6 +17,15 @@ export const site = {
   classOf: "2027",
   degreeShort: "Computer Science + Finance",
   availability: "Graduating May 2027 · Open to full-time roles from summer 2027",
+} as const;
+
+/**
+ * Photo beside the name in the hero. To change it, replace src/assets/portrait.png
+ * (any size and aspect ratio; it is cropped to a square around the center).
+ */
+export const portrait = {
+  src: portraitImage,
+  alt: "Portrait of Andrew Cincotta",
 } as const;
 
 export const contact = {

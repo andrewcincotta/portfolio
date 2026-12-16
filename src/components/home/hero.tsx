@@ -1,6 +1,7 @@
+import Image from "next/image";
 import { ArrowUpRightIcon, DownloadIcon, GitHubIcon, LinkedInIcon, MailIcon } from "@/components/icons";
 import { LensSwitch } from "@/components/lens-switch";
-import { contact, hero, now, site, ticker } from "@/content/site";
+import { contact, hero, now, portrait, site, ticker } from "@/content/site";
 import { sortForLens, type Lens } from "@/lib/lens";
 import { RESUME_HREF, hasResume } from "@/lib/resume";
 
@@ -15,14 +16,24 @@ export function Hero({ lens }: { lens: Lens }) {
           <p className="eyebrow">
             {site.school} · Class of {site.classOf}
           </p>
-          <h1
-            id="hero-title"
-            className="mt-5 font-serif text-[clamp(3.25rem,10vw,6.75rem)] font-medium leading-[0.92] tracking-[-0.025em] text-ink"
-          >
-            {first}
-            <br />
-            {rest.join(" ")}
-          </h1>
+          <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-5 sm:gap-x-10">
+            <h1
+              id="hero-title"
+              className="font-serif text-[clamp(3.25rem,10vw,6.75rem)] font-medium leading-[0.92] tracking-[-0.025em] text-ink"
+            >
+              {first}
+              <br />
+              {rest.join(" ")}
+            </h1>
+            <Image
+              src={portrait.src}
+              alt={portrait.alt}
+              placeholder="blur"
+              loading="eager"
+              sizes="(min-width: 1024px) 176px, (min-width: 640px) 144px, 88px"
+              className="size-22 shrink-0 rounded-2xl border border-rule bg-paper-2 object-cover sm:size-36 lg:size-44"
+            />
+          </div>
           <p className="mt-6 font-serif text-2xl italic text-ink-2 md:text-3xl">{copy.tagline}</p>
           <p className="mt-6 max-w-2xl text-lg leading-relaxed text-ink-2">{copy.intro}</p>
 
@@ -41,6 +52,19 @@ export function Hero({ lens }: { lens: Lens }) {
                 Email me
               </a>
             </li>
+            {hasResume() && (
+              <li>
+                <a
+                  href={RESUME_HREF}
+                  target="_blank"
+                  rel="noopener"
+                  className="inline-flex items-center gap-2 rounded-full border border-rule-strong px-5 py-2.5 text-sm font-medium text-ink transition-colors hover:bg-paper-2"
+                >
+                  <DownloadIcon className="size-4" />
+                  Resume (PDF)
+                </a>
+              </li>
+            )}
             <li>
               <a
                 href={contact.linkedin}
@@ -63,17 +87,6 @@ export function Hero({ lens }: { lens: Lens }) {
                 GitHub
               </a>
             </li>
-            {hasResume() && (
-              <li>
-                <a
-                  href={RESUME_HREF}
-                  className="inline-flex items-center gap-2 rounded-full border border-rule-strong px-5 py-2.5 text-sm font-medium text-ink transition-colors hover:bg-paper-2"
-                >
-                  <DownloadIcon className="size-4" />
-                  Resume (PDF)
-                </a>
-              </li>
-            )}
           </ul>
 
           <div className="mt-10 flex flex-wrap items-center gap-x-4 gap-y-3">

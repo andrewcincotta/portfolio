@@ -39,8 +39,16 @@ lens emphasizes. Section order per lens is `SECTION_ORDER` in `src/lib/lens.ts`.
 
 ### Resume PDF
 
-Put the file at `public/resume.pdf`. The "Resume (PDF)" buttons in the hero and Contact section
-appear only once the file exists (restart `npm run dev` or rebuild after adding it).
+The resume is `public/resume.pdf`, served at `/resume.pdf`. To update it, overwrite that file
+(keep the name) and redeploy; the Docker image copies `public/` at build time. The "Resume (PDF)"
+button in the hero and the Resume card in Contact open it in a new tab, and they appear only while
+the file exists (restart `npm run dev` or rebuild after adding or removing it).
+
+### Portrait
+
+The photo beside the name in the hero is `src/assets/portrait.png`. Replace it with any image
+(same file name, or change the import in `src/content/site.ts`); it is cropped to a square around
+the center. Its alt text is `portrait` in `src/content/site.ts`.
 
 ## Deploy (server, Docker, NPMplus)
 
@@ -84,8 +92,8 @@ PORT=3000 node .next/standalone/server.js
 
 ## Still to fill in
 
-- [ ] `public/resume.pdf` (updated version)
+- [x] `public/resume.pdf`
 - [ ] Club roles, dates and one-line descriptions (`src/content/activities.ts`)
 - [ ] Date earned for Bloomberg Market Concepts (`src/content/activities.ts`)
 - [ ] Course codes for the finance courses, if wanted (`src/content/education.ts`)
-- [ ] A headshot, if you want one (the header uses an "AC." monogram for now)
+- [x] A headshot (`src/assets/portrait.png`, shown in the hero)
